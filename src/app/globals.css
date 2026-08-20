@@ -121,3 +121,64 @@ body {
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   background: #3b4468;
 }
+
+/* ─── Mobile Bottom Navigation Bar ─── */
+.mobile-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: rgba(9, 10, 15, 0.92);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border-top: 1px solid rgba(30, 36, 56, 0.8);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ─── Mobile Slide-Out Drawer Overlay ─── */
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.15s ease-out;
+}
+
+.drawer-panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 51;
+  width: 280px;
+  max-width: 85vw;
+  background: #0c0e15;
+  border-right: 1px solid #1e2438;
+  box-shadow: 8px 0 32px rgba(0, 0, 0, 0.5);
+  animation: slideInLeft 0.2s ease-out;
+  overflow-y: auto;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+/* Ensure content doesn't hide behind the mobile bottom nav */
+.has-mobile-nav {
+  padding-bottom: 72px;
+}
+
+@media (min-width: 1024px) {
+  .has-mobile-nav {
+    padding-bottom: 0;
+  }
+}
+

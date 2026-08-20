@@ -59,15 +59,15 @@ export default function OnboardingModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-black/80 p-4 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="dash-card w-full max-w-2xl overflow-hidden border-indigo-500/30 bg-[#0d101a] shadow-2xl animate-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 grid place-items-center bg-black/80 p-3 sm:p-4 backdrop-blur-md animate-in fade-in duration-200 overflow-y-auto">
+      <div className="dash-card w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden border-indigo-500/30 bg-[#0d101a] shadow-2xl animate-in zoom-in-95 duration-200 my-auto">
         {/* Top Progress Header */}
-        <div className="border-b border-slate-800 bg-[#090c14] px-6 py-4">
+        <div className="border-b border-slate-800 bg-[#090c14] px-4 sm:px-6 py-3 sm:py-4 shrink-0">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <BrandMark size={28} />
+            <div className="flex items-center gap-2.5 sm:gap-3">
+              <BrandMark size={26} />
               <div>
-                <h2 className="text-sm font-bold text-white tracking-tight">
+                <h2 className="text-xs sm:text-sm font-bold text-white tracking-tight">
                   {lang === "am" ? "የ SmartLedger ጀማሪ መመሪያ" : "SmartLedger Setup & Mobile App Guide"}
                 </h2>
                 <p className="text-[10px] text-slate-400">
@@ -87,7 +87,7 @@ export default function OnboardingModal({
           </div>
 
           {/* Progress Indicator Bar */}
-          <div className="mt-4 grid grid-cols-5 gap-1.5">
+          <div className="mt-3 sm:mt-4 grid grid-cols-5 gap-1.5">
             {[1, 2, 3, 4, 5].map((s) => (
               <div
                 key={s}
@@ -104,7 +104,7 @@ export default function OnboardingModal({
         </div>
 
         {/* Content Area */}
-        <div className="p-6 sm:p-8 min-h-[380px] flex flex-col justify-between">
+        <div className="p-4 sm:p-8 overflow-y-auto flex-1 flex flex-col justify-between">
           {/* STEP 1: WELCOME */}
           {step === 1 && (
             <div className="space-y-5 animate-in fade-in duration-150">

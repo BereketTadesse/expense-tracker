@@ -1338,6 +1338,7 @@ export default function DashboardPage() {
   const [openOnboarding, setOpenOnboarding] = useState(false);
   const [txToDelete, setTxToDelete] = useState<Transaction | null>(null);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [hoveredVelocityDay, setHoveredVelocityDay] = useState<number | null>(12);
 
@@ -2128,12 +2129,21 @@ export default function DashboardPage() {
 
         <div className="flex-1 flex flex-col min-w-0">
           <header className="sticky top-0 z-30 border-b border-slate-800/80 bg-[#090a0f]/90 backdrop-blur-md">
-            <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6">
-              <div className="flex items-center gap-3 flex-1 max-w-md">
-                <div className="lg:hidden">
-                  <BrandMark size={26} />
+            <div className="mx-auto flex h-14 sm:h-16 max-w-[1360px] items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6">
+              <div className="flex items-center gap-2 sm:gap-3 flex-1 max-w-md">
+                {/* Hamburger — mobile only */}
+                <button
+                  type="button"
+                  onClick={() => setDrawerOpen(true)}
+                  className="lg:hidden grid h-8 w-8 place-items-center rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition cursor-pointer shrink-0"
+                  title="Open menu"
+                >
+                  <span className="material-symbols-outlined text-[20px]">menu</span>
+                </button>
+                <div className="lg:hidden shrink-0">
+                  <BrandMark size={24} />
                 </div>
-                <div className="relative w-full">
+                <div className="relative w-full hidden sm:block">
                   <span className="material-symbols-outlined absolute left-2.5 top-2 text-[16px] text-slate-400">
                     search
                   </span>
@@ -2273,8 +2283,8 @@ export default function DashboardPage() {
           </header>
 
           {activeNav === "overview" && (
-            <main className="mx-auto w-full max-w-[1360px] flex-1 px-4 sm:px-6 py-6 space-y-6">
-              <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <main className="mx-auto w-full max-w-[1360px] flex-1 px-3 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-6 has-mobile-nav">
+              <section className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
                 <article className="dash-card p-5">
                   <div className="flex items-center justify-between">
                     <p className="text-[11px] font-medium uppercase tracking-wider text-slate-400">{t.netWorth}</p>
@@ -2867,7 +2877,7 @@ export default function DashboardPage() {
           )}
 
           {activeNav === "budgets" && (
-            <main className="mx-auto w-full max-w-[1360px] flex-1 px-4 sm:px-6 py-6 space-y-5 animate-in fade-in duration-150">
+            <main className="mx-auto w-full max-w-[1360px] flex-1 px-3 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-5 animate-in fade-in duration-150 has-mobile-nav">
               <section className="dash-card p-6 space-y-4">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div>
@@ -3040,7 +3050,7 @@ export default function DashboardPage() {
           )}
 
           {activeNav === "wallets" && (
-            <main className="mx-auto w-full max-w-[1360px] flex-1 px-4 sm:px-6 py-6 space-y-5 animate-in fade-in duration-150">
+            <main className="mx-auto w-full max-w-[1360px] flex-1 px-3 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-5 animate-in fade-in duration-150 has-mobile-nav">
               <div className="dash-card p-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                 <div>
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-500/10 px-2.5 py-0.5 text-xs font-medium text-indigo-300 border border-indigo-500/20">
@@ -3105,7 +3115,7 @@ export default function DashboardPage() {
           )}
 
           {activeNav === "analytics" && (
-            <main className="mx-auto w-full max-w-[1360px] flex-1 px-4 sm:px-6 py-6 space-y-6 animate-in fade-in duration-150">
+            <main className="mx-auto w-full max-w-[1360px] flex-1 px-3 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-6 animate-in fade-in duration-150 has-mobile-nav">
               <div className="border-b border-slate-800/80 pb-4">
                 <div className="flex items-center gap-2">
                   <span className="rounded bg-indigo-500/10 px-2.5 py-0.5 text-xs font-semibold text-indigo-400 border border-indigo-500/20">
@@ -3381,7 +3391,7 @@ export default function DashboardPage() {
           )}
 
           {activeNav === "settings" && (
-            <main className="mx-auto w-full max-w-[1360px] flex-1 px-4 sm:px-6 py-6 space-y-6 animate-in fade-in duration-150">
+            <main className="mx-auto w-full max-w-[1360px] flex-1 px-3 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-6 animate-in fade-in duration-150 has-mobile-nav">
               <div className="border-b border-slate-800/80 pb-4">
                 <div className="flex items-center gap-2">
                   <span className="rounded bg-indigo-500/10 px-2.5 py-0.5 text-xs font-semibold text-indigo-400 border border-indigo-500/20">
@@ -4406,6 +4416,115 @@ export default function DashboardPage() {
         webhookUrl={webhookEndpoint}
         onCopyWebhook={() => copyRefOrAcc(webhookEndpoint)}
       />
+
+      {/* ═══ Mobile Slide-Out Drawer (< lg) ═══ */}
+      {drawerOpen && (
+        <>
+          <div className="drawer-overlay lg:hidden" onClick={() => setDrawerOpen(false)} />
+          <nav className="drawer-panel lg:hidden flex flex-col">
+            <div className="flex h-14 items-center justify-between border-b border-slate-800/80 px-4 shrink-0">
+              <button type="button" onClick={() => { setDrawerOpen(false); navigateTab("overview"); }} className="flex items-center gap-2.5">
+                <BrandMark size={26} />
+                <div>
+                  <p className="text-sm font-semibold text-white tracking-tight">{t.appName}</p>
+                  <p className="text-[9px] uppercase font-medium tracking-wider text-slate-400">{t.appSubtitle}</p>
+                </div>
+              </button>
+              <button type="button" onClick={() => setDrawerOpen(false)} className="grid h-7 w-7 place-items-center rounded-md text-slate-400 hover:bg-slate-800 hover:text-white transition cursor-pointer">
+                <span className="material-symbols-outlined text-[18px]">close</span>
+              </button>
+            </div>
+
+            <div className="flex-1 space-y-1 p-3 overflow-y-auto">
+              {/* Dashboard sections */}
+              {([
+                { nav: "overview" as NavSection, icon: "grid_view", label: t.navDashboard },
+                { nav: "budgets" as NavSection, icon: "flag", label: t.navBudgets },
+                { nav: "wallets" as NavSection, icon: "account_balance_wallet", label: t.navWallets },
+                { nav: "analytics" as NavSection, icon: "insights", label: t.navAnalytics },
+                { nav: "settings" as NavSection, icon: "settings", label: t.navSettings },
+              ]).map((item) => (
+                <button
+                  key={item.nav}
+                  type="button"
+                  onClick={() => { navigateTab(item.nav); setDrawerOpen(false); }}
+                  className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition cursor-pointer ${
+                    activeNav === item.nav
+                      ? "bg-indigo-600/15 text-indigo-300 font-semibold border border-indigo-500/25"
+                      : "font-medium text-slate-400 hover:bg-slate-800/60 hover:text-slate-200"
+                  }`}
+                >
+                  <span className={`material-symbols-outlined text-[20px] ${activeNav === item.nav ? "text-indigo-400" : ""}`}>{item.icon}</span>
+                  <span>{item.label}</span>
+                </button>
+              ))}
+
+              {/* External page links */}
+              <Link href="/transactions" onClick={() => setDrawerOpen(false)} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-400 hover:bg-slate-800/60 hover:text-slate-200 transition">
+                <span className="material-symbols-outlined text-[20px]">receipt_long</span>
+                <span>{t.navTransactions}</span>
+              </Link>
+              <Link href="/categories" onClick={() => setDrawerOpen(false)} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-400 hover:bg-slate-800/60 hover:text-slate-200 transition">
+                <span className="material-symbols-outlined text-[20px]">category</span>
+                <span>{lang === "am" ? "ምድቦች" : "Categories"}</span>
+              </Link>
+            </div>
+
+            <div className="border-t border-slate-800/80 p-3 space-y-2 shrink-0">
+              <div className="rounded-lg border border-slate-800/80 bg-slate-950/60 p-2.5">
+                <div className="flex items-center gap-2">
+                  <span className="grid h-7 w-7 place-items-center rounded-lg bg-indigo-600 text-[11px] font-bold text-white uppercase shrink-0">
+                    {(user?.fullName || user?.name || user?.email || "U").slice(0, 1)}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-xs font-medium text-white truncate">{user?.fullName || user?.name || "User"}</p>
+                    <p className="text-[10px] text-slate-400 truncate">{user?.email}</p>
+                  </div>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={async () => { setDrawerOpen(false); await logout(); router.push("/"); }}
+                className="w-full flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-rose-400 transition cursor-pointer"
+              >
+                <span className="material-symbols-outlined text-[16px]">logout</span>
+                <span>{t.signOut}</span>
+              </button>
+            </div>
+          </nav>
+        </>
+      )}
+
+      {/* ═══ Mobile Bottom Navigation Bar (< lg) ═══ */}
+      <div className="mobile-bottom-nav lg:hidden">
+        <div className="flex items-stretch justify-around px-1 pt-1.5 pb-1">
+          {([
+            { nav: "overview" as NavSection, icon: "grid_view", label: t.navDashboard },
+            { nav: "budgets" as NavSection, icon: "flag", label: t.navBudgets },
+            { nav: "analytics" as NavSection, icon: "insights", label: t.navAnalytics },
+          ]).map((item) => (
+            <button
+              key={item.nav}
+              type="button"
+              onClick={() => navigateTab(item.nav)}
+              className={`flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg transition min-w-[56px] cursor-pointer ${
+                activeNav === item.nav ? "text-indigo-400" : "text-slate-500 hover:text-slate-300"
+              }`}
+            >
+              <span className={`material-symbols-outlined text-[22px] ${activeNav === item.nav ? "text-indigo-400" : ""}`}>{item.icon}</span>
+              <span className={`text-[10px] truncate ${activeNav === item.nav ? "font-semibold" : "font-medium"}`}>{item.label}</span>
+            </button>
+          ))}
+          <Link href="/transactions" className="flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg transition min-w-[56px] text-slate-500 hover:text-slate-300">
+            <span className="material-symbols-outlined text-[22px]">receipt_long</span>
+            <span className="text-[10px] font-medium truncate">{t.navTransactions}</span>
+          </Link>
+          <Link href="/categories" className="flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg transition min-w-[56px] text-slate-500 hover:text-slate-300">
+            <span className="material-symbols-outlined text-[22px]">category</span>
+            <span className="text-[10px] font-medium truncate">{lang === "am" ? "ምድቦች" : "Categories"}</span>
+          </Link>
+        </div>
+      </div>
     </div>
   );
 }

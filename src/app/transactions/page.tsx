@@ -276,7 +276,7 @@ export default function TransactionsLedgerPage() {
       )}
 
       {/* Ledger Canvas */}
-      <main className="mx-auto w-full max-w-[1360px] flex-1 px-4 sm:px-6 py-6 space-y-6 animate-in fade-in duration-150">
+      <main className="mx-auto w-full max-w-[1360px] flex-1 px-3 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-6 animate-in fade-in duration-150">
         {/* Title Bar */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-800/80 pb-4">
           <div>
@@ -298,7 +298,7 @@ export default function TransactionsLedgerPage() {
         </div>
             {/* Connected Account Balance Badges */}
             {accounts.length > 0 && (
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 {accounts.map((acc) => {
                   const bank = inferBankFromAccount(acc.name || acc.senderHeader);
                   return (
@@ -323,7 +323,7 @@ export default function TransactionsLedgerPage() {
             )}
 
             {/* Header Filter & Search Bar */}
-            <section className="dash-card p-4 sm:p-5 space-y-4">
+            <section className="dash-card p-3 sm:p-5 space-y-3 sm:space-y-4">
               <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
                 {/* Search Bar Input */}
                 <div className="relative flex-1 max-w-lg">
@@ -416,9 +416,78 @@ export default function TransactionsLedgerPage() {
               </div>
             </section>
 
-            {/* Interactive Data Table */}
+            {/* Interactive Data Table (Desktop) + Mobile Cards */}
             <section className="dash-card overflow-hidden">
-              <div className="overflow-x-auto custom-scrollbar">
+
+              {/* ═══ Mobile Card View (< sm) ═══ */}
+              <div className="sm:hidden divide-y divide-white/5">
+                {isLoadingList ? (
+                  <div className="py-12 text-center text-[#908fa0]">
+                    <div className="inline-flex items-center gap-2">
+                      <span className="h-5 w-5 border-2 border-indigo-400 border-t-transparent rounded-full animate-spin" />
+                      <span className="text-xs">Loading transactions...</span>
+                    </div>
+                  </div>
+                ) : transactions.length === 0 ? (
+                  <div className="py-12 text-center text-[#908fa0]">
+                    <span className="material-symbols-outlined text-[32px] text-[#908fa0]/60">search_off</span>
+                    <p className="mt-2 text-sm font-medium">
+                      {lang === "am" ? "ምንም ግብይት አልተገኘም" : "No transactions found."}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setOpenCreateModal(true)}
+                      className="mt-3 inline-flex items-center gap-1.5 rounded-xl border border-indigo-500/40 bg-indigo-500/10 px-3 py-1.5 text-xs font-semibold text-indigo-300 hover:bg-indigo-500/20 transition"
+                    >
+                      <span className="material-symbols-outlined text-[14px]">add</span>
+                      <span>{lang === "am" ? "ግብይት ጨምር" : "Log first transaction"}</span>
+                    </button>
+                  </div>
+                ) : (
+                  transactions.map((tx) => {
+                    const bank = inferBankFromAccount(tx.account?.name);
+                    const isIncome = tx.type === "INCOME" || Number(tx.amount) > 0;
+                    const dateStr = tx.date || tx.createdAt || "";
+                    return (
+                      <div key={tx.id} className="px-3.5 py-3 flex items-start gap-3">
+                        <BankAccountLogo bank={bank} size={32} />
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-start justify-between gap-2">
+                            <div className="min-w-0">
+                              <p className="text-xs font-semibold text-white truncate">
+                                {tx.description || tx.note || "Transaction"}
+                              </p>
+                              <p className="text-[10px] text-[#908fa0]">
+                                {tx.account?.name || "Account"} • {formatDate(dateStr, lang)}
+                              </p>
+                            </div>
+                            <p className={`text-sm font-bold tabular-nums whitespace-nowrap shrink-0 ${isIncome ? "text-[#4edea3]" : "text-[#ff6b7a]"}`}>
+                              {isIncome ? "+" : "−"}{formatEtb(Math.abs(Number(tx.amount)))}
+                            </p>
+                          </div>
+                          <div className="flex items-center gap-2 mt-1.5">
+                            <span className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] font-medium bg-indigo-500/10 text-indigo-300">
+                              <span className="material-symbols-outlined text-[12px]">label</span>
+                              {tx.category?.name || "General"}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => setTxToDelete(tx)}
+                              className="ml-auto grid h-6 w-6 place-items-center rounded-lg text-[#908fa0] hover:bg-[#ff6b7a]/15 hover:text-[#ff6b7a] transition cursor-pointer"
+                              title={lang === "am" ? "ሰርዝ" : "Delete"}
+                            >
+                              <span className="material-symbols-outlined text-[16px]">delete</span>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })
+                )}
+              </div>
+
+              {/* ═══ Desktop Table View (sm+) ═══ */}
+              <div className="hidden sm:block overflow-x-auto custom-scrollbar">
                 <table className="w-full min-w-[900px] text-left text-xs">
                   <thead className="border-b border-white/6 bg-white/[0.02] text-[11px] uppercase tracking-[0.12em] text-[#908fa0]">
                     <tr>

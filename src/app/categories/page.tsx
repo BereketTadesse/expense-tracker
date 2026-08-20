@@ -266,7 +266,7 @@ export default function CategoriesPage() {
         </aside>
       )}
 
-      <main className="mx-auto w-full max-w-[1360px] flex-1 px-4 sm:px-6 py-6 space-y-6 animate-in fade-in duration-150">
+      <main className="mx-auto w-full max-w-[1360px] flex-1 px-3 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-6 animate-in fade-in duration-150">
         {/* Title Bar */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-800/80 pb-4">
           <div>
@@ -302,8 +302,8 @@ export default function CategoriesPage() {
         </div>
 
         {/* Metric KPI Cards */}
-        <section className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          <div className="dash-card p-5 space-y-1">
+        <section className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          <div className="dash-card p-3 sm:p-5 space-y-1">
             <div className="flex items-center justify-between">
               <p className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
                 {lang === "am" ? "ጠቅላላ ምድቦች" : "Total Categories"}
@@ -510,7 +510,7 @@ export default function CategoriesPage() {
         </section>
 
         {/* LAST SECTION: Comprehensive Category Relations & Ecosystem Architecture */}
-        <section className="dash-card p-6 space-y-6 border-indigo-500/25 bg-gradient-to-b from-indigo-950/15 via-[#11131c] to-[#0c0e17]">
+        <section className="dash-card p-3 sm:p-6 space-y-4 sm:space-y-6 border-indigo-500/25 bg-gradient-to-b from-indigo-950/15 via-[#11131c] to-[#0c0e17]">
           <div className="border-b border-indigo-500/20 pb-4">
             <div className="flex items-center gap-2">
               <span className="grid h-6 w-6 place-items-center rounded-md bg-indigo-500/20 text-indigo-400 text-xs font-bold">
