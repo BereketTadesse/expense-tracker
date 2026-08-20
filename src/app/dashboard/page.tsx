@@ -2,6 +2,7 @@
 
 import { BankAccountLogo } from "@/components/BankLogos";
 import BrandMark from "@/components/BrandMark";
+import OnboardingModal from "@/components/OnboardingModal";
 import { useAuth } from "@/context/AuthContext";
 import { accountsService } from "@/lib/accounts-service";
 import { analyticsService } from "@/lib/analytics-service";
@@ -1334,6 +1335,7 @@ export default function DashboardPage() {
   const [openTransferModal, setOpenTransferModal] = useState(false);
   const [openBudgetModal, setOpenBudgetModal] = useState(false);
   const [openAddAccountModal, setOpenAddAccountModal] = useState(false);
+  const [openOnboarding, setOpenOnboarding] = useState(false);
   const [txToDelete, setTxToDelete] = useState<Transaction | null>(null);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
@@ -1549,6 +1551,13 @@ export default function DashboardPage() {
       const savedLang = localStorage.getItem("goalstack_lang") as Lang;
       if (savedLang && (savedLang === "en" || savedLang === "am")) {
         setLang(savedLang);
+      }
+
+      // Check if new user needs onboarding tour
+      const onboardedKey = user?.id ? `smartledger_onboarded_${user.id}` : "smartledger_onboarding_completed";
+      const hasOnboarded = localStorage.getItem(onboardedKey);
+      if (!hasOnboarded) {
+        setOpenOnboarding(true);
       }
     } catch (err) {
       console.warn("Storage sync error", err);
@@ -2201,6 +2210,15 @@ export default function DashboardPage() {
                     </div>
                   )}
                 </div>
+
+                <button
+                  type="button"
+                  onClick={() => setOpenOnboarding(true)}
+                  className="grid h-8 w-8 place-items-center rounded-lg border border-indigo-500/30 bg-indigo-500/10 text-indigo-400 hover:bg-indigo-500/20 hover:text-indigo-300 transition cursor-pointer"
+                  title={lang === "am" ? "የሞባይል አፕ መመሪያ" : "Mobile App Setup Guide"}
+                >
+                  <span className="material-symbols-outlined text-[17px]">help</span>
+                </button>
 
                 <div className="relative" ref={notifRef}>
                   <button
@@ -3386,10 +3404,20 @@ export default function DashboardPage() {
                       <p className="text-xs text-slate-400">Automate real-time transaction ingestion directly from Ethiopian bank & wallet SMS</p>
                     </div>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-semibold text-emerald-400 border border-emerald-500/20 self-start sm:self-auto">
-                    <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-                    Gateway Ready
-                  </span>
+                  <div className="flex items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setOpenOnboarding(true)}
+                      className="auth-submit inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold cursor-pointer shadow-md"
+                    >
+                      <span className="material-symbols-outlined text-[15px]">play_circle</span>
+                      <span>{lang === "am" ? "የመመሪያ ጉብኝትን ጀምር" : "Launch Interactive Tour"}</span>
+                    </button>
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-semibold text-emerald-400 border border-emerald-500/20 self-start sm:self-auto">
+                      <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                      Gateway Ready
+                    </span>
+                  </div>
                 </div>
 
                 {/* Step-by-Step Setup Guide */}
@@ -4363,6 +4391,21 @@ export default function DashboardPage() {
           </form>
         </div>
       )}
+
+      {/* Interactive Onboarding & SMS Setup Guide Modal */}
+      <OnboardingModal
+        isOpen={openOnboarding}
+        onClose={() => {
+          setOpenOnboarding(false);
+          try {
+            const onboardedKey = user?.id ? `smartledger_onboarded_${user.id}` : "smartledger_onboarding_completed";
+            localStorage.setItem(onboardedKey, "true");
+          } catch (e) {}
+        }}
+        lang={lang}
+        webhookUrl={webhookEndpoint}
+        onCopyWebhook={() => copyRefOrAcc(webhookEndpoint)}
+      />
     </div>
   );
 }
